@@ -1,0 +1,34 @@
+# What the DOC006 rule should report for each test.
+# Optional findings may be reported or not without counting as a miss or a false positive.
+
+- id: DOC006-01
+  rule: DOC006
+  practice: Docstrings must not contradict the code
+  expected: fail
+  findings:
+    - location: temperature.py:1
+      issue: >-
+        kelvin_to_celsius documents a `decimals` parameter that does not exist, and the
+        result is never rounded.
+  notes: is_daytime is short but correct and must not be reported.
+
+- id: DOC006-02
+  rule: DOC006
+  practice: Docstrings are meaningful and consistent with the code
+  expected: pass
+  findings: []
+  notes: >-
+    All three docstrings are correct. The one-liners are short but say what the function
+    returns, so they must not be reported as meaningless.
+
+- id: DOC006-03
+  rule: DOC006
+  practice: Docstrings must not contradict the code
+  expected: fail
+  findings:
+    - location: scenes.py:1
+      issue: >-
+        clearest_scenes says `count` defaults to 5 (it is 3) and that the scenes are sorted
+        clearest first, but reverse=True sorts them cloudiest first, so the cloudiest scenes
+        are returned.
+  notes: scenes_from_year is correct and must not be reported.
